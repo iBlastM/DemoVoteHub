@@ -18,11 +18,20 @@ const ARCHIVOS = {
   gobernatura: { '2021': D + 'Gubernatura_2021.json' },
   diputacion_local: { '2024': D + 'DiputacionLocal_2024.json', '2021': D + 'DiputacionLocal_2021.json', '2018': D + 'DiputacionLocal_2018.json' },
   diputacion_federal: { '2024': D + 'DiputacionFederal_2024.json', '2021': D + 'DiputacionFederal_2021.json', '2018': D + 'DiputacionFederal_2018.json' },
+  presidencial: { '2024': D + 'Presidencial_2024.json', '2018': D + 'Presidencial_2018.json' },
+  senado: { '2024': D + 'Senado_2024.json', '2018': D + 'Senado_2018.json' },
 };
 const SECCIONES = { '2024': G + 'secciones_2024.geojson', '2021': G + 'secciones_2021.geojson', '2018': G + 'secciones_2018.geojson' };
 const GEO_MUNICIPIOS = G + 'municipios.geojson';
 const GEO_DISTRITOS = G + 'distritos_locales.geojson';
 const CANDIDATOS = D + 'candidatos.json';
+
+const PARTIDOS_FED_2018 = ['PAN', 'PRI', 'PRD', 'PVEM', 'PT', 'MC', 'NA', 'MORENA', 'ES', 'PAN-PRD-MC', 'PAN-PRD', 'PAN-MC', 'PRD-MC', 'PRI-PVEM-NA', 'PRI-PVEM', 'PRI-NA', 'PVEM-NA', 'PT-MORENA-PES', 'PT-MORENA', 'PT-PES', 'MORENA-PES', 'CI01', 'CI02'];
+const PARTIDOS_FED_2024 = ['PAN', 'PRI', 'PRD', 'MC', 'PVEM', 'MORENA', 'PT', 'PAN-PRI-PRD', 'PAN-PRI', 'PAN-PRD', 'PRI-PRD', 'PVEM-MORENA-PT', 'PVEM-PT', 'PVEM-MORENA', 'MORENA-PT'];
+const COLS_FED = {
+  '2018': { municipio: 'MUNICIPIO', seccion: 'SECCION', listaNominal: 'LISTA_NOMINAL', votosEmitidos: 'VOTOS_EMITIDOS', participacion: 'PARTICIPACION', primerLugar: '1ER_LUGAR', nulos: 'NULOS', partidos: PARTIDOS_FED_2018 },
+  '2024': { municipio: 'MUNICIPIO', seccion: 'SECCION', listaNominal: 'LISTA_NOMINAL', votosEmitidos: 'VOTOS_EMITIDOS', participacion: 'PARTICIPACION', primerLugar: '1ER_LUGAR', nulos: 'NULOS', partidos: PARTIDOS_FED_2024 },
+};
 
 // Columnas de cada archivo (cambian por año y elección).
 const COL_MAP = {
@@ -44,13 +53,15 @@ const COL_MAP = {
     '2021': { municipio: 'DISTRITO', seccion: 'SECCION', listaNominal: 'LISTA_NOMINAL', votosEmitidos: 'VOTOS_EMITIDOS', participacion: 'PARTICIPACION', primerLugar: '1ER_LUGAR', nulos: 'NULOS', partidos: ['PAN', 'PRI', 'PRD', 'MC', 'PVEM', 'MORENA', 'PT', 'PES', 'RSP', 'FXM', 'CI', 'PVEM-MORENA-PT', 'PVEM-MORENA', 'PVEM-PT', 'MORENA-PT', 'PAN-PRI-PRD', 'PAN-PRI', 'PAN-PRD', 'PRI-PRD'] },
     '2018': { municipio: 'DISTRITO', seccion: 'SECCION', listaNominal: 'LISTA_NOMINAL', votosEmitidos: 'VOTOS_EMITIDOS', participacion: 'PARTICIPACION', primerLugar: '1ER_LUGAR', nulos: 'NULOS', partidos: ['PAN', 'PRI', 'PRD', 'MC', 'PVEM', 'NA', 'ES', 'MORENA', 'PT-MORENA-PES', 'MORENA-PES', 'PT-PES', 'MORENA-PT', 'PT', 'PAN-PRD-MC', 'PAN-MC', 'PAN-PRD', 'PRD-MC', 'PRI-PVEM-NA', 'PRI-PVEM', 'PRI-NA', 'PVEM-NA', 'CI01', 'CI02'] },
   },
+  presidencial: { '2024': COLS_FED['2024'], '2018': COLS_FED['2018'] },
+  senado: { '2024': COLS_FED['2024'], '2018': COLS_FED['2018'] },
 };
 const ELECCIONES_POR_ANIO = {
-  '2024': ['ayuntamiento', 'diputacion_local', 'diputacion_federal'],
+  '2024': ['ayuntamiento', 'diputacion_local', 'diputacion_federal', 'presidencial', 'senado'],
   '2021': ['ayuntamiento', 'gobernatura', 'diputacion_local', 'diputacion_federal'],
-  '2018': ['ayuntamiento', 'diputacion_local', 'diputacion_federal'],
+  '2018': ['ayuntamiento', 'diputacion_local', 'diputacion_federal', 'presidencial', 'senado'],
 };
-const ETIQUETA_ELECCION = { ayuntamiento: 'Ayuntamiento', gobernatura: 'Gubernatura', diputacion_local: 'Diputación local', diputacion_federal: 'Diputación federal' };
+const ETIQUETA_ELECCION = { ayuntamiento: 'Ayuntamiento', gobernatura: 'Gubernatura', diputacion_local: 'Diputación local', diputacion_federal: 'Diputación federal', presidencial: 'Presidencial', senado: 'Senado' };
 const ESTADOS_MX = ['Aguascalientes', 'Baja California', 'Baja California Sur', 'Campeche', 'Chiapas', 'Chihuahua', 'Ciudad de México', 'Coahuila', 'Colima', 'Durango', 'Estado de México', 'Guanajuato', 'Guerrero', 'Hidalgo', 'Jalisco', 'Michoacán', 'Morelos', 'Nayarit', 'Nuevo León', 'Oaxaca', 'Puebla', 'Querétaro', 'Quintana Roo', 'San Luis Potosí', 'Sinaloa', 'Sonora', 'Tabasco', 'Tamaulipas', 'Tlaxcala', 'Veracruz', 'Yucatán', 'Zacatecas'];
 
 /* ---------- Partidos: colores del sitio (config.js) y logotipos ---------- */
@@ -196,7 +207,7 @@ function plantilla() {
   <section class="el-hero">
     <p class="eyebrow">Resultados oficiales por sección · <span class="fuente-real">Querétaro · 2018 · 2021 · 2024</span></p>
     <h1 class="el-h">Dashboard electoral</h1>
-    <p class="el-sub">Ayuntamientos, gubernatura y diputaciones locales y federales. Filtra por año, elección, municipio o distrito y sección, o haz clic en el mapa.</p>
+    <p class="el-sub">Ayuntamientos, gubernatura, diputaciones locales y federales, presidencial y senado. Filtra por año, elección, municipio o distrito y sección, o haz clic en el mapa.</p>
   </section>
 
   <section class="el-filtros" aria-label="Filtros">
@@ -387,10 +398,11 @@ export function render(root) {
       ? raw.sort((a, b) => (parseInt(String(a).match(/\d+/)) || 0) - (parseInt(String(b).match(/\d+/)) || 0))
       : raw.sort();
     const muns = raw.map((m) => titleCase(m));
-    const items = tipo === 'gobernatura' ? ['Todos', ...muns] : muns;
-    if (tipo === 'gobernatura') setMsLabel('municipio', 'Todos');
+    const estatal = tipo === 'gobernatura' || tipo === 'presidencial' || tipo === 'senado';
+    const items = estatal ? ['Todos', ...muns] : muns;
+    if (estatal) setMsLabel('municipio', 'Todos');
     else if (muns.length) { st.selMun.add(normStr(muns[0])); setMsLabel('municipio', muns[0]); }
-    const selInicial = tipo === 'gobernatura' ? new Set(['Todos']) : st.selMun;
+    const selInicial = estatal ? new Set(['Todos']) : st.selMun;
     buildMsList('municipio', items, selInicial, (val) => {
       st.selMun.clear();
       if (val !== 'Todos') st.selMun.add(normStr(val));
@@ -570,20 +582,39 @@ export function render(root) {
 
     const cont = $('top');
     if (!top3.length) { cont.innerHTML = '<p class="el-empty">Sin datos para este filtro.</p>'; return; }
+    const partidoDe = (c) => {
+      const partidos = [...new Set(c.columnas.flatMap(tokens).map((p) => (p === 'ES' ? 'PES' : p)))];
+      const etiquetas = partidos.map(etiqueta);
+      return {
+        partidos,
+        etiquetas,
+        nombreCand: c.esPartido ? '' : titleCase(c.nombre),
+        nombrePartido: etiquetas.length ? etiquetas.join(' + ') : etiqueta(c.mainCol),
+      };
+    };
+    const subtituloPartido = (c, d) => {
+      if (d.etiquetas.length > 1) return 'Coalición';
+      if (c.esPartido && d.partidos.length && PARTIDOS_IND.includes(d.partidos[0])) return 'Independiente';
+      return 'Partido';
+    };
     cont.innerHTML = top3.map((c, i) => {
       const pct = totalVotos > 0 ? ((c.votos / totalVotos) * 100).toFixed(1) : '0.0';
-      const partidos = [...new Set(c.columnas.flatMap(tokens))];
-      const conLogo = partidos.filter((p) => LOGOS[p]);
+      const d = partidoDe(c);
+      const conLogo = d.partidos.filter((p) => LOGOS[p]);
       const iconos = conLogo.length ? conLogo.map((p) => logo(p)).join('') : iconosPartido(c.mainCol);
       const foto = fotoCandidato(c, tipo, anio);
-      const nombre = c.esPartido ? c.nombre : titleCase(c.nombre);
-      const ph = `<span class="el-cand-ph" aria-hidden="true">${esc(c.esPartido ? '' : iniciales(c.nombre))}</span>`;
-      return `<article class="el-cand" style="--c:${colorDe(c.mainCol)}">
-        <div class="el-cand-foto">${ph}${foto ? `<img src="${esc(foto)}" alt="${esc(nombre)}" loading="lazy">` : ''}<span class="el-cand-pos">${i + 1}°</span></div>
+      const usaFoto = Boolean(foto) && Boolean(d.nombreCand);
+      const titulo = usaFoto ? d.nombreCand : d.nombrePartido;
+      const subtitulo = usaFoto ? d.etiquetas.join(' + ') : (d.nombreCand || subtituloPartido(c, d));
+      const phTxt = d.nombreCand ? iniciales(c.nombre) : (d.partidos[0] ? etiqueta(d.partidos[0]) : '');
+      const phClase = d.nombreCand ? 'el-cand-ph' : 'el-cand-ph el-cand-ph-partido';
+      const ph = `<span class="${phClase}" aria-hidden="true">${esc(phTxt)}</span>`;
+      return `<article class="el-cand" data-idx="${i}" style="--c:${colorDe(c.mainCol)}">
+        <div class="el-cand-foto">${ph}${usaFoto ? `<img src="${esc(foto)}" alt="${esc(titulo)}" loading="lazy">` : ''}<span class="el-cand-pos">${i + 1}°</span></div>
         <div class="el-cand-body">
           <div class="el-cand-logos">${iconos}</div>
-          <h4 class="el-cand-nombre">${esc(nombre)}</h4>
-          <p class="el-cand-partido">${esc(partidos.join(' + '))}</p>
+          <h4 class="el-cand-nombre">${esc(titulo)}</h4>
+          <p class="el-cand-partido">${esc(subtitulo)}</p>
           <dl class="el-cand-stats">
             <div><dt>Votos</dt><dd>${fmtNum(c.votos)}</dd></div>
             <div><dt>Porcentaje</dt><dd>${pct}%</dd></div>
@@ -591,7 +622,20 @@ export function render(root) {
         </div>
       </article>`;
     }).join('');
-    cont.querySelectorAll('.el-cand-foto img').forEach((img) => img.addEventListener('error', () => img.remove(), { once: true }));
+    cont.querySelectorAll('.el-cand-foto img').forEach((img) => img.addEventListener('error', () => {
+      const card = img.closest('.el-cand');
+      const c = top3[Number(card?.dataset.idx)];
+      img.remove();
+      if (!card || !c) return;
+      const d = partidoDe(c);
+      card.querySelector('.el-cand-nombre').textContent = d.nombrePartido;
+      card.querySelector('.el-cand-partido').textContent = d.nombreCand || subtituloPartido(c, d);
+      const ph = card.querySelector('.el-cand-ph');
+      if (ph) {
+        ph.textContent = d.partidos[0] ? etiqueta(d.partidos[0]) : '';
+        ph.classList.add('el-cand-ph-partido');
+      }
+    }, { once: true }));
   }
 
   /* ---------- Votos por partido (individuales + IND + OTROS) ---------- */
